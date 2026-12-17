@@ -1,0 +1,9 @@
+/client
+/server
+/worker
+/jobs.log
+/out/
+/tmp/
+/specs/
+*.o
+*.zip

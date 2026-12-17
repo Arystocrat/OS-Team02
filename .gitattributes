@@ -1,0 +1,3 @@
+* text=auto eol=lf
+src/journal.h -text
+*.pdf binary
