@@ -217,3 +217,28 @@ byId('reveal').onclick = () => {
   byId('reveal').setAttribute('aria-expanded',String(!answer.hidden));
 };
 shuffleCards();
+
+const exitEvent = byId('exit-event');
+const exitNumber = byId('exit-number');
+function renderExit() {
+  try {
+    const [state,detail] = Desk.exitReport(exitEvent.value,exitNumber.valueAsNumber);
+    byId('exit-state').textContent = state;
+    byId('exit-detail').textContent = detail;
+  } catch (error) {
+    byId('exit-state').textContent = '—';
+    byId('exit-detail').textContent = error.message;
+  }
+}
+function chooseExit() {
+  const normal = exitEvent.value === 'exit';
+  byId('exit-label').textContent = normal ? 'Exit code' : 'Signal number';
+  exitNumber.disabled = !normal && exitEvent.value !== 'signal';
+  exitNumber.min = normal ? 0 : 1;
+  exitNumber.max = normal ? 255 : 64;
+  exitNumber.value = normal ? 3 : 9;
+  renderExit();
+}
+exitEvent.onchange = chooseExit;
+exitNumber.oninput = renderExit;
+chooseExit();

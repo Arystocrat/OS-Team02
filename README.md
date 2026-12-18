@@ -26,6 +26,7 @@ It works offline and does not start or contact the C programs.
 - Dispatch the report's example queue or advance its simulated time.
 - Inspect a local `jobs.log` up to 4 MiB. Replay shows the last 500 submissions
   and ignores an incomplete final line. It never runs commands or writes files.
+- Compare exit codes, signals, timeouts and cancellation in the process exit lab.
 - Practice with 12 questions, optionally filtered by component.
 
 To share the desk as one file, use Node.js 20 or later from the project root.

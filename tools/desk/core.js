@@ -51,6 +51,28 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.exitReport = function(event, number) {
+  if (event === 'exit') {
+    if (!Number.isInteger(number) || number < 0 || number > 255)
+      throw new RangeError('Enter an exit code from 0 to 255.');
+    return ['DONE '+number, 'WIFEXITED is true. WEXITSTATUS returns '+number+'. '+
+      (number === 0 ? 'The shell reported success.' : 'The shell finished with a nonzero code.')];
+  }
+  if (event === 'signal') {
+    if (!Number.isInteger(number) || number < 1 || number > 64)
+      throw new RangeError('Enter a signal number from 1 to 64.');
+    return ['KILLED SIGNAL '+number, 'If this signal terminated the shell, WIFSIGNALED is true and WTERMSIG returns '+number+'.'];
+  }
+  const reasons = {
+    timeout:['KILLED TIMEOUT','The job reached its deadline.'],
+    cancel:['CANCELLED','The server requested a stop for the running job.'],
+    shutdown:['KILLED SIGNAL 9','The worker is shutting down and stops its active jobs.']
+  };
+  if (!Object.hasOwn(reasons,event)) throw new RangeError('Choose an event.');
+  const [state,reason] = reasons[event];
+  return [state, reason+' The worker saves the reason before it sends SIGKILL to the process group.'];
+};
+
 Desk.questions = [
   ['Protocol and Client',
     'What happens if the client disconnects halfway through a SUBMIT line?',

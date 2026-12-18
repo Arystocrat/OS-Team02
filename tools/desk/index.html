@@ -152,6 +152,28 @@
         <span id="counter" class="muted"></span>
       </div>
     </section>
+    <section>
+      <h2>Process exit lab</h2>
+      <p class="muted">Change how the shell ends to see what the worker reports.</p>
+      <div class="inputs">
+        <label class="grow">Event
+          <select id="exit-event">
+            <option value="exit">Normal exit</option>
+            <option value="signal">External signal</option>
+            <option value="timeout">Timeout</option>
+            <option value="cancel">Cancellation</option>
+            <option value="shutdown">Worker shutdown</option>
+          </select>
+        </label>
+        <label><span id="exit-label">Exit code</span>
+          <input id="exit-number" type="number" min="0" max="255" value="3" required>
+        </label>
+      </div>
+      <div aria-live="polite">
+        <pre id="exit-state"></pre>
+        <div id="exit-detail" class="muted"></div>
+      </div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

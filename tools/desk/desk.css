@@ -92,3 +92,6 @@ th { position:sticky; top:0; background:var(--raised); font:600 .83rem system-ui
 .quiz { margin:20px 0; border-left:3px solid var(--violet); padding-left:18px }
 .quiz h3 { margin:8px 0; font-size:1.12rem; font-weight:600 }
 #answer { max-width:80ch; line-height:1.65; color:var(--dim) }
+
+.inputs .grow { flex:2; min-width:min(185px,100%) }
+#exit-detail { line-height:1.6 }

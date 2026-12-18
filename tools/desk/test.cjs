@@ -98,3 +98,13 @@ test('portable HTML embeds the scripts and stylesheet without network dependenci
   const vm = require('node:vm');
   for (const source of scripts) new vm.Script(source);
 });
+
+test('worker distinguishes nonzero exit from signals and stored kill reasons', () => {
+  assert.equal(desk.exitReport('exit',137)[0],'DONE 137');
+  assert.equal(desk.exitReport('signal',9)[0],'KILLED SIGNAL 9');
+  assert.equal(desk.exitReport('timeout')[0],'KILLED TIMEOUT');
+  assert.equal(desk.exitReport('shutdown')[0],'KILLED SIGNAL 9');
+  assert.equal(desk.exitReport('cancel')[0],'CANCELLED');
+  for (const args of [['exit',-1],['exit',256],['signal',0],['signal',65],['exit',1.1]])
+    assert.throws(()=>desk.exitReport(...args),RangeError);
+});
