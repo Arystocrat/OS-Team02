@@ -19,6 +19,10 @@ The optional desk lives on the `development` branch. Open
 [tools/desk/index.html](tools/desk/index.html) locally in a browser.
 It works offline and does not start or contact the C programs.
 
+Use the top navigation to focus on one area. The address remembers the
+selected view, so you can bookmark `#practice`, `#scheduling`, `#diagnostics`
+or `#utilities`. Switching views keeps the current timer and inputs intact.
+
 - Switch between local, Tashkent and UTC time, and choose a colour scheme.
 - Draw random integers, roll a die or pick a job priority.
 - Rehearse with a stopwatch or a 1, 2 or 10 minute countdown.

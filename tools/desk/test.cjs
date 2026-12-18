@@ -159,3 +159,12 @@ test('saved practice cards survive shuffles and ignore stale, duplicate or broke
   for (const bad of ['{', 'null','{}','42','["unknown"]'])
     assert.equal(desk.restoreCards(bad).size,0);
 });
+
+test('desk navigation reaches every panel and provides no empty views', () => {
+  const html = require('./pack.cjs')();
+  const views = Array.from(html.matchAll(/<a href="#([a-z]+)">/g),m=>m[1]);
+  assert.equal(views[0],'all');
+  const groups = Array.from(html.matchAll(/<section[^>]*data-view="([^"]+)"/g), m=>m[1].split(' '));
+  assert.equal(groups.length,html.match(/<section\b/g).length);
+  assert.deepEqual(new Set(groups.flat()),new Set(views.slice(1)));
+});

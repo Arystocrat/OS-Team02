@@ -363,3 +363,18 @@ durations.oninput = slots.onchange = renderSchedule;
 byId('series').onclick = () => { durations.value = '3 3 3'; slots.value = '1'; renderSchedule(); };
 byId('burst').onclick = () => { durations.value = '2 2 2 2 2 2 2 2'; renderSchedule(); };
 renderSchedule();
+
+const viewLinks = [...document.querySelectorAll('nav a')];
+function renderView() {
+  const current = viewLinks.find(link=>link.hash === location.hash) || viewLinks[0];
+  for (const link of viewLinks) {
+    if (link === current) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  const view = current.hash.slice(1);
+  for (const panel of document.querySelectorAll('main section'))
+    panel.hidden = view !== 'all' && !panel.dataset.view.split(' ').includes(view);
+  document.title = 'OS Lab · Desk · '+current.textContent;
+}
+window.addEventListener('hashchange',renderView);
+renderView();

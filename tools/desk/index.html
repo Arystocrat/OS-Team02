@@ -16,8 +16,15 @@
     </div>
     <button id="theme" type="button">Light mode</button>
   </header>
+  <nav aria-label="Desk views">
+    <a href="#all">All tools</a>
+    <a href="#utilities">Utilities</a>
+    <a href="#scheduling">Scheduling</a>
+    <a href="#diagnostics">Diagnostics</a>
+    <a href="#practice">Practice</a>
+  </nav>
   <main>
-    <section class="clock">
+    <section class="clock" data-view="utilities">
       <div class="row">
         <h2>Clock</h2>
         <select id="zone" aria-label="Time zone">
@@ -43,7 +50,7 @@
         </div>
       </div>
     </section>
-    <section>
+    <section data-view="utilities">
       <div class="row">
         <h2>Random number</h2>
         <div class="actions">
@@ -62,7 +69,7 @@
       </form>
       <div id="range-error" role="alert"></div>
     </section>
-    <section>
+    <section data-view="utilities practice">
       <div class="row">
         <h2>Rehearsal</h2>
         <select id="limit" aria-label="Session length">
@@ -83,7 +90,7 @@
         <button id="reset">Reset</button>
       </div>
     </section>
-    <section>
+    <section data-view="utilities practice">
       <div class="row">
         <h2>Job command</h2>
         <select id="example" aria-label="Job example">
@@ -101,7 +108,7 @@
       </div>
       <div class="hint muted" role="status" id="command-note"></div>
     </section>
-    <section class="wide">
+    <section class="wide" data-view="scheduling">
       <div class="row">
         <h2>Priority queue <span id="virtual"></span></h2>
         <div class="actions">
@@ -115,7 +122,7 @@
       <div id="queue"></div>
       <div class="hint muted" id="trace" role="status"></div>
     </section>
-    <section class="wide">
+    <section class="wide" data-view="diagnostics">
       <div class="row">
         <h2>Journal replay</h2>
         <div class="actions">
@@ -149,7 +156,7 @@
         </table>
       </div>
     </section>
-    <section class="wide">
+    <section class="wide" data-view="practice">
       <div class="row">
         <h2>Practice questions</h2>
         <div class="actions">
@@ -172,7 +179,7 @@
       </div>
       <div class="hint muted" role="status" id="review-note"></div>
     </section>
-    <section>
+    <section data-view="diagnostics">
       <h2>Process exit lab</h2>
       <p class="muted">Change how the shell ends to see what the worker reports.</p>
       <div class="inputs">
@@ -194,7 +201,7 @@
         <div id="exit-detail" class="muted"></div>
       </div>
     </section>
-    <section>
+    <section data-view="diagnostics">
       <h2>Output on the wire</h2>
       <p class="muted">Type sample output to inspect a successful job. Each line break counts as one LF byte.</p>
       <label class="muted">UTF-8 output
@@ -207,7 +214,7 @@
       <pre id="wire-messages"></pre>
       <div class="muted" id="wire-note"></div>
     </section>
-    <section class="wide">
+    <section class="wide" data-view="scheduling">
       <div class="row">
         <h2>Worker timeline</h2>
         <div class="actions">
