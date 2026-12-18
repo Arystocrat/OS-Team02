@@ -55,3 +55,8 @@ footer { padding:25px 0; font:12px monospace; letter-spacing:.12em }
 .primary { background:var(--mint); border-color:transparent; color:var(--bg); padding-inline:22px }
 .primary:hover { filter:brightness(1.1) }
 [role=alert]:not(:empty) { color:var(--gold); margin-top:10px }
+
+.timer { margin:22px 0 }
+#elapsed { color:var(--gold) }
+progress { width:100%; height:8px; accent-color:var(--gold) }
+#toggle { min-width:114px }

@@ -24,3 +24,29 @@ Desk.draw = function(min, max, sample = () => crypto.getRandomValues(new Uint32A
   do { value = sample(); } while (value >= limit);
   return min + value % span;
 };
+
+Desk.timer = function(seconds) {
+  let total = 0;
+  let started = null;
+  const duration = seconds * 1000;
+  return {
+    toggle(now) {
+      if (started === null) {
+        if (duration && total >= duration) total = 0;
+        started = now;
+      } else {
+        total += now - started;
+        started = null;
+      }
+    },
+    read(now) {
+      const elapsed = total + (started === null ? 0 : now - started);
+      const done = duration > 0 && elapsed >= duration;
+      if (done) { total = duration; started = null; }
+      const shown = duration ? Math.max(0,Math.ceil((duration-elapsed)/1000)) : Math.floor(elapsed/1000);
+      const time = [Math.floor(shown/60), shown%60].map(v=>String(v).padStart(2,'0')).join(':');
+      const phase = done ? 'Time up' : started !== null ? 'Running' : total ? 'Paused' : 'Ready';
+      return { time, phase, fraction:duration ? Math.min(elapsed/duration,1) : null };
+    }
+  };
+};

@@ -19,3 +19,21 @@ test('draw includes negative and positive endpoints and excludes biased samples'
   for (const bounds of [[2,1],[3.5,4],[NaN,2],[-1e6,0]])
     assert.throws(()=>desk.draw(...bounds),RangeError);
 });
+
+test('countdown preserves fractions on pause and stops after background time', () => {
+  const t = desk.timer(120);
+  assert.equal(t.read(0).time,'02:00');
+  t.toggle(0); t.toggle(1350);
+  assert.equal(t.read(8000).phase,'Paused');
+  t.toggle(9000);
+  assert.equal(t.read(9650).time,'01:58');
+  assert.deepEqual(t.read(200000),{ time:'00:00', phase:'Time up', fraction:1 });
+  t.toggle(201000);
+  assert.equal(t.read(201000).time,'02:00');
+});
+
+test('stopwatch counts upwards past an hour', () => {
+  const t = desk.timer(0);
+  t.toggle(100);
+  assert.deepEqual(t.read(3661100),{ time:'61:01', phase:'Running', fraction:null });
+});

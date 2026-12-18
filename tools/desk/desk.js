@@ -54,3 +54,30 @@ function preset(min,max) {
 }
 byId('priority').onclick = () => preset(0,9);
 byId('dice').onclick = () => preset(1,6);
+
+const sessionLimit = byId('limit');
+let session;
+let sessionTick;
+function renderSession() {
+  const { time, phase, fraction } = session.read(performance.now());
+  byId('elapsed').textContent = time;
+  byId('progress').hidden = fraction === null;
+  byId('progress').value = fraction ?? 0;
+  const running = phase === 'Running';
+  if (byId('phase').textContent !== phase) byId('phase').textContent = phase;
+  byId('toggle').textContent = running ? 'Pause' : phase === 'Paused' ? 'Resume' : phase === 'Time up' ? 'Restart' : 'Start';
+  sessionLimit.disabled = running;
+  if (!running) clearInterval(sessionTick);
+}
+function resetSession() {
+  session = Desk.timer(Number(sessionLimit.value));
+  renderSession();
+}
+byId('toggle').onclick = () => {
+  session.toggle(performance.now());
+  clearInterval(sessionTick);
+  sessionTick = setInterval(renderSession,200);
+  renderSession();
+};
+byId('reset').onclick = sessionLimit.onchange = resetSession;
+resetSession();

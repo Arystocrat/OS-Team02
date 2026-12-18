@@ -62,6 +62,27 @@
       </form>
       <div id="range-error" role="alert"></div>
     </section>
+    <section>
+      <div class="row">
+        <h2>Rehearsal</h2>
+        <select id="limit" aria-label="Session length">
+          <option value="60">1 min · Pitch</option>
+          <option value="120" selected>2 min · Demo</option>
+          <option value="600">10 min · Interview</option>
+          <option value="0">Stopwatch</option>
+        </select>
+      </div>
+      <div class="timer">
+        <div class="row"><span class="digits" id="elapsed" role="timer"></span>
+          <span id="phase" class="muted" role="status"></span>
+        </div>
+        <progress id="progress" aria-label="Session progress" max="1" value="0"></progress>
+      </div>
+      <div class="actions">
+        <button id="toggle" class="primary">Start</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>
