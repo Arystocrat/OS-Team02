@@ -44,3 +44,14 @@ footer { padding:25px 0; font:12px monospace; letter-spacing:.12em }
   .digits { font-size:1.8rem }
   .muted { font-size:.8rem }
 }
+
+.actions,.inputs,.draw { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.draw { gap:24px; min-height:108px; padding:14px 0 }
+#pick { color:var(--violet); min-width:2ch }
+#history { font: .95rem/1.7 monospace; overflow-wrap:anywhere }
+.inputs { align-items:end }
+.inputs label { flex:1; min-width:80px; font-size:.85rem; color:var(--dim) }
+.inputs input,.inputs select { display:block; width:100%; margin-top:5px }
+.primary { background:var(--mint); border-color:transparent; color:var(--bg); padding-inline:22px }
+.primary:hover { filter:brightness(1.1) }
+[role=alert]:not(:empty) { color:var(--gold); margin-top:10px }

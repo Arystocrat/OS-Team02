@@ -33,3 +33,24 @@ function updateClock() {
 zone.onchange = () => { remember('zone',zone.value); updateClock(); };
 updateClock();
 setInterval(updateClock,1000);
+
+const recent = [];
+byId('random').onsubmit = event => {
+  event.preventDefault();
+  const error = byId('range-error');
+  try {
+    const result = Desk.draw(byId('min').valueAsNumber, byId('max').valueAsNumber);
+    error.textContent = '';
+    byId('pick').textContent = result;
+    recent.unshift(result);
+    if (recent.length > 5) recent.pop();
+    byId('history').textContent = recent.join(' · ');
+  } catch (e) { error.textContent = e.message; }
+};
+function preset(min,max) {
+  byId('min').value = min;
+  byId('max').value = max;
+  byId('random').requestSubmit();
+}
+byId('priority').onclick = () => preset(0,9);
+byId('dice').onclick = () => preset(1,6);

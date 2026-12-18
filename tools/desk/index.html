@@ -43,6 +43,25 @@
         </div>
       </div>
     </section>
+    <section>
+      <div class="row">
+        <h2>Random number</h2>
+        <div class="actions">
+          <button id="priority">Priority 0–9</button>
+          <button id="dice">Roll D6</button>
+        </div>
+      </div>
+      <div class="draw">
+        <output id="pick" class="digits" aria-label="Result">—</output>
+        <div><div class="muted">Recent draws</div><div id="history">No draws yet</div></div>
+      </div>
+      <form id="random" class="inputs">
+        <label>Min<input type="number" id="min" value="1" min="-999999" max="999999" required></label>
+        <label>Max<input type="number" id="max" value="100" min="-999999" max="999999" required></label>
+        <button class="primary">Draw</button>
+      </form>
+      <div id="range-error" role="alert"></div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

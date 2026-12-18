@@ -13,3 +13,14 @@ const Desk = {
 };
 
 if (typeof module !== 'undefined') module.exports = Desk;
+
+// Reject the incomplete last bucket so every integer has the same odds.
+Desk.draw = function(min, max, sample = () => crypto.getRandomValues(new Uint32Array(1))[0]) {
+  if (![min,max].every(n => Number.isInteger(n) && Math.abs(n) <= 999999) || min > max)
+    throw new RangeError('Enter whole numbers with Min ≤ Max.');
+  const span = max - min + 1;
+  const limit = Math.floor(2**32 / span) * span;
+  let value;
+  do { value = sample(); } while (value >= limit);
+  return min + value % span;
+};
