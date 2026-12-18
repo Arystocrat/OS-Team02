@@ -15,11 +15,28 @@ SOC 3010 · Operating Systems · Fall 2026
 
 ## OS Lab Desk
 
-Open [tools/desk/index.html](tools/desk/index.html) from a local checkout
-in a browser. The offline desk shows local, Tashkent or UTC time and remembers
-the selected time zone and colour scheme when browser storage is available.
-It runs independently of the job runner. No extra build step is required.
-To check the desk logic with Node.js 20 or later, run `node --test tools/desk/test.cjs`.
+The optional desk lives on the `development` branch. Open
+[tools/desk/index.html](tools/desk/index.html) locally in a browser.
+It works offline and does not start or contact the C programs.
+
+- Switch between local, Tashkent and UTC time, and choose a colour scheme.
+- Draw random integers, roll a die or pick a job priority.
+- Rehearse with a stopwatch or a 1, 2 or 10 minute countdown.
+- Copy example client commands for a server on localhost, port 5000.
+- Dispatch the report's example queue or advance its simulated time.
+- Inspect a local `jobs.log` up to 4 MiB. Replay shows the last 500 submissions
+  and ignores an incomplete final line. It never runs commands or writes files.
+- Practice with 12 questions, optionally filtered by component.
+
+To share the desk as one file, use Node.js 20 or later from the project root.
+
+```sh
+node --test tools/desk/test.cjs
+node tools/desk/pack.cjs
+```
+
+Open the generated `tools/desk/OS-Lab-Desk.html` in a browser.
+For the original course submission, check out commit `3346716`.
 
 ## Build and run
 

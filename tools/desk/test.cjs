@@ -88,3 +88,13 @@ test('practice decks cover all six components without duplicates', () => {
     assert.ok(cards.every(c=>c[0]===role && c[2]));
   }
 });
+
+test('portable HTML embeds the scripts and stylesheet without network dependencies', () => {
+  const html = require('./pack.cjs')();
+  assert.doesNotMatch(html,/<(?:link|script|img)\b[^>]*(?:href|src)=/i);
+  assert.match(html,/<style>[\s\S]*--mint/);
+  const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m=>m[1]);
+  assert.equal(scripts.length,2);
+  const vm = require('node:vm');
+  for (const source of scripts) new vm.Script(source);
+});
