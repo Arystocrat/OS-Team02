@@ -123,3 +123,20 @@ test('wire view truncates by byte count even inside a multibyte character', () =
   assert.equal(wire.short,true);
   assert.equal(wire.header,'DATA 65536');
 });
+
+test('a worker runs three sleeps in sequence and scales to four slots', () => {
+  assert.equal(desk.schedule('3 3 3',1).duration,9);
+  const burst = desk.schedule('2 2 2 2 2 2 2 2',4);
+  assert.equal(burst.duration,4);
+  assert.equal(burst.busy,1);
+  assert.deepEqual(burst.jobs[4],{id:5,slot:1,start:2,finish:4});
+});
+test('a shorter job releases its slot first and an empty slot stays idle', () => {
+  const plan = desk.schedule('5, 1, 2',2);
+  assert.equal(plan.duration,5);
+  assert.equal(plan.busy,0.8);
+  assert.deepEqual(plan.jobs[2],{id:3,slot:2,start:1,finish:3});
+  assert.equal(desk.schedule('2',4).busy,0.25);
+  for (const s of ['', '2.5', '0', '1 61', '1 '.repeat(13)])
+    assert.throws(()=>desk.schedule(s,2),RangeError);
+});

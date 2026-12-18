@@ -100,3 +100,13 @@ textarea { display:block; width:100%; resize:vertical; border-radius:10px; backg
   padding:10px; font:1rem/1.35 monospace; color:var(--ink); border:1px solid var(--line); margin:6px 0 12px }
 #wire-count { margin:0 }
 #wire-messages { margin:12px 0; font-size:.88rem }
+
+.inputs .durations { flex:4; min-width:min(200px,100%) }
+#timeline { margin:20px 0 }
+.lane { display:grid; grid-template-columns:64px 1fr; align-items:center; margin:7px 0; font:.88rem monospace }
+.track { display:flex; height:32px; background:var(--bg); border-radius:6px; overflow:hidden }
+.block { display:grid; align-items:center; justify-items:center; overflow:hidden; background:var(--mint); color:var(--bg); font-weight:bold; box-shadow:inset -1px 0 var(--panel) }
+.tone1 { background:var(--violet) }
+.tone2 { background:var(--gold) }
+.axis { display:flex; justify-content:space-between; color:var(--dim); margin:4px 0 0 64px; font:.8rem monospace }
+summary { cursor:pointer; color:var(--dim); margin-top:12px }

@@ -187,6 +187,34 @@
       <pre id="wire-messages"></pre>
       <div class="muted" id="wire-note"></div>
     </section>
+    <section class="wide">
+      <div class="row">
+        <h2>Worker timeline</h2>
+        <div class="actions">
+          <button id="series">Three sleeps</button>
+          <button id="burst">Eight clients</button>
+        </div>
+      </div>
+      <p class="muted">All jobs arrive together with equal priority. Each free slot takes the next job in order. Times exclude system overhead.</p>
+      <div class="inputs">
+        <label class="durations">Durations in seconds
+          <input id="durations" value="4 2 3 1 2" maxlength="96" autocomplete="off">
+        </label>
+        <label>Slots (K)
+          <select id="slots"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </label>
+      </div>
+      <div id="timeline-error" role="alert"></div>
+      <div id="timeline"></div>
+      <div id="totals" role="status"></div>
+      <details id="schedule-details">
+        <summary>Start and finish times</summary>
+        <div class="scroll"><table>
+          <thead><tr><th>Job</th><th>Slot</th><th>Start</th><th>Finish</th></tr></thead>
+          <tbody id="schedule"></tbody>
+        </table></div>
+      </details>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

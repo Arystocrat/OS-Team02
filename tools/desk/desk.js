@@ -260,3 +260,49 @@ byId('wire-cap').onclick = () => {
   inspectWire();
 };
 inspectWire();
+
+const durations = byId('durations');
+const slots = byId('slots');
+function renderSchedule() {
+  const timeline = byId('timeline');
+  timeline.replaceChildren();
+  byId('schedule').replaceChildren();
+  byId('totals').textContent = '';
+  byId('timeline-error').textContent = '';
+  const k = Number(slots.value);
+  let plan;
+  try { plan = Desk.schedule(durations.value,k); }
+  catch (error) {
+    byId('timeline-error').textContent = error.message;
+    byId('schedule-details').hidden = true;
+    return;
+  }
+  byId('schedule-details').hidden = false;
+  const tracks = Array.from({length:k},(_,i)=>{
+    const lane = element('div',undefined,'lane');
+    const track = element('div',undefined,'track');
+    lane.append(element('span','Slot '+(i+1)),track);
+    timeline.append(lane);
+    return track;
+  });
+  for (const job of plan.jobs) {
+    const width = 100*(job.finish-job.start)/plan.duration;
+    const bar = element('span',width>=9 ? job.id : '', 'block tone'+((job.id-1)%3));
+    bar.style.width = width+'%';
+    bar.title = 'Job '+job.id+' · '+job.start+'–'+job.finish+' s';
+    tracks[job.slot-1].append(bar);
+    const row = element('tr');
+    for (const value of [job.id,job.slot,job.start+' s',job.finish+' s'])
+      row.append(element('td',value));
+    byId('schedule').append(row);
+  }
+  const axis = element('div',undefined,'axis');
+  axis.append(element('span','0 s'),element('span',plan.duration+' s'));
+  timeline.append(axis);
+  byId('totals').textContent = plan.duration+' s elapsed · '+(plan.serial-plan.duration)+
+    ' s saved vs K=1 · '+Math.round(100*plan.busy)+'% slot utilization';
+}
+durations.oninput = slots.onchange = renderSchedule;
+byId('series').onclick = () => { durations.value = '3 3 3'; slots.value = '1'; renderSchedule(); };
+byId('burst').onclick = () => { durations.value = '2 2 2 2 2 2 2 2'; renderSchedule(); };
+renderSchedule();

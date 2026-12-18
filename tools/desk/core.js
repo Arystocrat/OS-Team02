@@ -51,6 +51,23 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.schedule = function(input,k) {
+  if (!Number.isInteger(k) || k < 1 || k > 4) throw new RangeError('Choose 1 to 4 slots.');
+  const values = input.trim().split(/[\s,]+/);
+  if (values.length > 12 || values.some(s=>!/^\d+$/.test(s) || +s < 1 || +s > 60))
+    throw new RangeError('Enter 1 to 12 whole durations from 1 to 60 seconds, separated by spaces or commas.');
+  const slots = Array(k).fill(0);
+  const jobs = values.map((value,i)=>{
+    const start = Math.min(...slots);
+    const slot = slots.indexOf(start);
+    slots[slot] = start + Number(value);
+    return { id:i+1, slot:slot+1, start, finish:slots[slot] };
+  });
+  const serial = slots.reduce((a,b)=>a+b,0);
+  const duration = Math.max(...slots);
+  return { jobs, duration, serial, busy:serial/(k*duration) };
+};
+
 Desk.wire = function(text) {
   const bytes = new TextEncoder().encode(text);
   const captured = bytes.subarray(0,65536);
