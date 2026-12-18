@@ -13,6 +13,14 @@ SOC 3010 · Operating Systems · Fall 2026
 | Operations and Report | Abdullaev Bekhruz |
 | Testing and Load | Fayzullayev Biloliddin |
 
+## OS Lab Desk
+
+Open [tools/desk/index.html](tools/desk/index.html) from a local checkout
+in a browser. The offline desk shows local, Tashkent or UTC time and remembers
+the selected time zone and colour scheme when browser storage is available.
+It runs independently of the job runner. No extra build step is required.
+To check the desk logic with Node.js 20 or later, run `node --test tools/desk/test.cjs`.
+
 ## Build and run
 
 Ubuntu 22.04 or 24.04 with build-essential. Use an isolated lab network and

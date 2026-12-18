@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OS Lab · Desk</title>
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+        <path d="M2 10 18 2l16 8-16 8zM2 17l16 8 16-8M2 24l16 8 16-8" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h1>OS Lab <span>/</span> Desk</h1>
+    </div>
+    <button id="theme" type="button">Light mode</button>
+  </header>
+  <main>
+    <section class="clock">
+      <div class="row">
+        <h2>Clock</h2>
+        <select id="zone" aria-label="Time zone">
+          <option value="local">Local time</option>
+          <option value="Asia/Tashkent">Tashkent</option>
+          <option value="UTC">UTC</option>
+        </select>
+      </div>
+      <div class="face">
+        <svg id="dial" viewBox="-60 -60 120 120" aria-hidden="true">
+          <circle r="55" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="1 5" pathLength="360"/>
+          <circle r="55" fill="none" stroke="var(--ink)" stroke-width="7" stroke-dasharray="2 28" pathLength="360"/>
+          <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round">
+            <path id="hour" d="M0 0V-25"/>
+            <path id="minute" d="M0 0V-40" stroke-width="3"/>
+            <path id="second" d="M0 10V-46" stroke="currentColor" stroke-width="1.5"/>
+          </g>
+          <circle r="4" fill="currentColor"/>
+        </svg>
+        <div>
+          <time id="time" class="digits"></time>
+          <div id="day" class="muted"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>TEAM 02 <span> / </span> SOC 3010</footer>
+  <script src="core.js"></script>
+  <script src="desk.js"></script>
+</body>
+</html>

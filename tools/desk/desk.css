@@ -1,0 +1,46 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --bg: #0b1017; --panel: #131b26; --raised: #1c2735; --line: #2a3747;
+  --ink: #edf3f9; --dim: #a7b6c8; --mint: #67e4bc; --violet: #beacff; --gold: #ffc376;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #eef2f5; --panel: #fff; --raised: #f4f6fa; --line: #d8e0e8;
+  --ink: #182536; --dim: #4c6075; --mint: #00765b; --violet: #6545b8; --gold: #984f00;
+}
+body {
+  margin: auto; width: min(1100px,94%); color: var(--ink);
+  font: 16px/1.45 system-ui,sans-serif; background: var(--bg);
+}
+header,footer,.row,.brand,.face { display:flex; align-items:center; gap:12px }
+header,.row { justify-content: space-between; flex-wrap:wrap }
+header { padding:28px 0; border-bottom:1px solid var(--line); margin-bottom:24px }
+.brand svg,#dial { color:var(--mint) }
+h1,h2 { margin:0; font-size:1.25rem; letter-spacing:-.035em }
+h1 { font-size:clamp(1.1rem,4vw,1.6rem) }
+h1 span,footer span { color:var(--dim); font-weight:400; margin:0 .2em }
+main { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)) }
+section { min-width:0; padding:clamp(16px,3vw,28px); background:var(--panel); border:1px solid var(--line); border-radius:20px }
+button,input,select {
+  font:inherit; font-size:.9rem; font-weight:550; color:var(--ink); background:var(--raised);
+  border:1px solid var(--line); min-height:40px; border-radius:10px; padding:8px 13px; max-width:100%;
+}
+button,select { cursor:pointer }
+button:hover,select:hover { border-color:var(--dim) }
+:focus-visible { outline:3px solid var(--mint); outline-offset:2px }
+.muted,footer { color:var(--dim); font-size:.9rem }
+footer { padding:25px 0; font:12px monospace; letter-spacing:.12em }
+.digits { font:600 clamp(2rem,5vw,3.5rem)/1.25 ui-monospace,Consolas,monospace; letter-spacing:-.055em; font-variant-numeric:tabular-nums }
+.clock { display:flex; flex-direction:column }
+.face { flex:1; justify-content:space-evenly; padding:26px 0 12px; flex-wrap:wrap }
+#dial { width:clamp(100px,31%,150px) }
+@media(max-width:480px) {
+  header { padding:18px 0; margin-bottom:14px }
+  .brand { gap:6px }
+  .brand svg { width:27px }
+  .face { text-align:center }
+  #dial { width:85px }
+  .digits { font-size:1.8rem }
+  .muted { font-size:.8rem }
+}
