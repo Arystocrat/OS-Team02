@@ -184,3 +184,36 @@ byId('sample').onclick = () => {
   ].join('\n'));
 };
 byId('sample').click();
+
+const topic = byId('topic');
+for (const role of new Set(Desk.questions.map(card=>card[0])))
+  topic.add(new Option(role,role));
+let deck, cardIndex;
+function showCard() {
+  const [role, question, answer] = deck[cardIndex];
+  byId('category').textContent = role;
+  byId('question').textContent = question;
+  byId('answer').textContent = answer;
+  byId('answer').hidden = true;
+  byId('reveal').textContent = 'Show answer';
+  byId('reveal').setAttribute('aria-expanded','false');
+  byId('counter').textContent = (cardIndex+1)+' / '+deck.length;
+  byId('next').textContent = cardIndex === deck.length-1 ? 'Shuffle again' : 'Next question';
+}
+function shuffleCards() {
+  deck = Desk.deck(topic.value);
+  cardIndex = 0;
+  showCard();
+}
+topic.onchange = shuffleCards;
+byId('next').onclick = () => {
+  if (++cardIndex === deck.length) shuffleCards();
+  else showCard();
+};
+byId('reveal').onclick = () => {
+  const answer = byId('answer');
+  answer.hidden = !answer.hidden;
+  byId('reveal').textContent = answer.hidden ? 'Show answer' : 'Hide answer';
+  byId('reveal').setAttribute('aria-expanded',String(!answer.hidden));
+};
+shuffleCards();

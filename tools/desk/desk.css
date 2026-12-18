@@ -88,3 +88,7 @@ table { border-collapse:collapse; width:100%; text-align:left; font:.9rem/1.6 mo
 th,td { padding:8px 12px; border-bottom:1px solid var(--line) }
 th { position:sticky; top:0; background:var(--raised); font:600 .83rem system-ui; color:var(--dim) }
 .requeued { color:var(--gold) }
+
+.quiz { margin:20px 0; border-left:3px solid var(--violet); padding-left:18px }
+.quiz h3 { margin:8px 0; font-size:1.12rem; font-weight:600 }
+#answer { max-width:80ch; line-height:1.65; color:var(--dim) }

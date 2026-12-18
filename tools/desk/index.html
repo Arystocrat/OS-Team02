@@ -134,6 +134,24 @@
         </table>
       </div>
     </section>
+    <section class="wide">
+      <div class="row">
+        <h2>Practice questions</h2>
+        <select id="topic" aria-label="Component"><option value="">All components</option></select>
+      </div>
+      <div class="quiz">
+        <div class="muted" id="category"></div>
+        <h3 id="question"></h3>
+        <div id="answer" hidden></div>
+      </div>
+      <div class="row">
+        <div class="actions">
+          <button id="reveal" aria-controls="answer" aria-expanded="false" class="primary">Show answer</button>
+          <button id="next">Next question</button>
+        </div>
+        <span id="counter" class="muted"></span>
+      </div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

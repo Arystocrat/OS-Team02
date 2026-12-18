@@ -51,6 +51,55 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.questions = [
+  ['Protocol and Client',
+    'What happens if the client disconnects halfway through a SUBMIT line?',
+    'receive_lines() in src/protocol.c buffers partial lines per connection. Only LF triggers the handler. An EOF before LF drops the partial request, so it gets no job ID.'],
+  ['Protocol and Client',
+    'How can fetch return output containing a zero byte or no final newline?',
+    'The server sends DATA and a byte count followed by that many raw bytes. In src/client.c, answer() reads until the counter reaches zero and uses fwrite() instead of string functions.'],
+  ['Scheduler and Policy',
+    'Job A has priority 0 and has waited 5.2 seconds. Job B just arrived at priority 1. Who wins?',
+    'A wins. Both score 1. In choose() in src/jobs.c, a candidate replaces the current choice only for a strictly greater score. The table keeps submission order.'],
+  ['Scheduler and Policy',
+    'How long does it take a job at priority 0 to reach 9? Does that guarantee immediate dispatch?',
+    'Nine five-second intervals give 45 seconds. It still needs a free slot, and older jobs tied at 9 go first. The scheduler does not interrupt running jobs.'],
+  ['Worker and Limits',
+    'Why does terminate() call kill() with a negative PID?',
+    'run_job() gives the shell its own process group. The negative PID targets that group, including ordinary children such as sleep. Killing only the shell could leave them running.'],
+  ['Worker and Limits',
+    'Why keep reading after capturing 65,536 bytes?',
+    'A full pipe blocks the writer. collect() in src/worker.c keeps draining the pipe and discards excess bytes so the command can finish.'],
+  ['Durability and Recovery',
+    'Which code ensures the client cannot receive an ID before the journal records it?',
+    'submit() calls record() in src/jobs.c. It calls journal_append(), which writes and calls fsync(), before apply(). Only after submit() returns does the server queue its reply.'],
+  ['Durability and Recovery',
+    'What if a job appended a sale before the server died without recording DONE?',
+    'Recovery requeues the running job, so the same sale could appear twice. A real ledger can check a unique transaction ID before inserting the sale.'],
+  ['Operations and Report',
+    'Which commands show that the demonstration uses the submitted build?',
+    'Check git log -1 against the uploaded commit and git status --short for local edits on each machine. Run make clean and make from the repository root.'],
+  ['Operations and Report',
+    'How can you reproduce the dispatch trace from the report?',
+    'Run make extra on an isolated Linux network. tests/extra.sh queues jobs before the worker joins, waits 5.2 seconds and checks the sent lines for T02-4, T02-1, T02-3.'],
+  ['Testing and Load',
+    'How do you check for file descriptor leaks?',
+    'In tests/check.sh, compare the number of entries under /proc/PID/fd for both server and worker when idle before and after 100 jobs. A stable count is evidence for that workload.'],
+  ['Testing and Load',
+    'Why submit a job while another client stays silent?',
+    'The silent socket tests whether an incomplete request blocks other connections. The second client should get an ID within two seconds. poll() and per-peer buffers let the server keep working.']
+];
+
+Desk.deck = function(topic, pick = Desk.draw) {
+  const cards = Desk.questions.filter(([role])=>!topic || role === topic);
+  if (!cards.length) throw new RangeError('Unknown component');
+  for (let i=cards.length-1;i>0;i--) {
+    const j = pick(0,i);
+    [cards[i],cards[j]] = [cards[j],cards[i]];
+  }
+  return cards;
+};
+
 // Read the complete records only, like journal_open() after a torn write.
 Desk.replay = function(text) {
   const rows = text.split('\n');

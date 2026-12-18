@@ -76,3 +76,15 @@ test('unknown records and invalid signal numbers cannot finish a job', () => {
   assert.equal(desk.replay(log).jobs[0].state,'QUEUED');
   assert.deepEqual(desk.replay('').jobs,[]);
 });
+
+test('practice decks cover all six components without duplicates', () => {
+  const full = desk.deck('',()=>0);
+  const roles = new Set(full.map(c=>c[0]));
+  assert.equal(roles.size,6);
+  assert.equal(new Set(full.map(c=>c[1])).size,12);
+  for (const role of roles) {
+    const cards = desk.deck(role,()=>0);
+    assert.equal(cards.length,2);
+    assert.ok(cards.every(c=>c[0]===role && c[2]));
+  }
+});
