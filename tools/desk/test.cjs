@@ -37,3 +37,9 @@ test('stopwatch counts upwards past an hour', () => {
   t.toggle(100);
   assert.deepEqual(t.read(3661100),{ time:'61:01', phase:'Running', fraction:null });
 });
+
+test('job previews quote shell pipelines and enforce the C client limits', () => {
+  assert.equal(desk.command('pipe',10,7),'./client 127.0.0.1 5000 submit "echo hello | tr a-z A-Z" 10 7');
+  for (const args of [['wait',0,1],['hello',10,10],['fail',2147483648,0],['other',1,0]])
+    assert.throws(()=>desk.command(...args),RangeError);
+});

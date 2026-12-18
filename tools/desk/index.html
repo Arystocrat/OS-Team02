@@ -83,6 +83,24 @@
         <button id="reset">Reset</button>
       </div>
     </section>
+    <section>
+      <div class="row">
+        <h2>Job command</h2>
+        <select id="example" aria-label="Job example">
+          <option value="hello">Echo</option>
+          <option value="wait">Sleep</option>
+          <option value="fail">Exit code</option>
+          <option value="pipe">Pipeline</option>
+        </select>
+      </div>
+      <pre id="command"></pre>
+      <div class="inputs">
+        <label>Timeout (s)<input id="timeout" type="number" value="10" min="1" max="2147483647" required></label>
+        <label>Priority<input id="weight" type="number" value="0" min="0" max="9" required></label>
+        <button id="copy" class="primary">Copy</button>
+      </div>
+      <div class="hint muted" role="status" id="command-note"></div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

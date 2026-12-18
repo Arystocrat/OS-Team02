@@ -50,3 +50,13 @@ Desk.timer = function(seconds) {
     }
   };
 };
+
+Desk.command = function(example, timeout, priority) {
+  const samples = { hello:'echo hello', wait:'sleep 4', fail:'exit 3', pipe:'echo hello | tr a-z A-Z' };
+  if (!Object.hasOwn(samples,example)) throw new RangeError('Choose a job example.');
+  if (!Number.isInteger(timeout) || timeout < 1 || timeout > 2147483647)
+    throw new RangeError('Timeout must be a whole number from 1 to 2147483647.');
+  if (!Number.isInteger(priority) || priority < 0 || priority > 9)
+    throw new RangeError('Priority must be a whole number from 0 to 9.');
+  return './client 127.0.0.1 5000 submit "' + samples[example] + '" ' + timeout + ' ' + priority;
+};

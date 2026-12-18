@@ -81,3 +81,34 @@ byId('toggle').onclick = () => {
 };
 byId('reset').onclick = sessionLimit.onchange = resetSession;
 resetSession();
+
+function buildCommand() {
+  try {
+    const timeout = byId('timeout').valueAsNumber;
+    const example = byId('example').value;
+    byId('command').textContent = Desk.command(example,timeout,byId('weight').valueAsNumber);
+    byId('copy').disabled = false;
+    byId('command-note').textContent = example === 'wait' && timeout < 4 ?
+      'Expect KILLED TIMEOUT before sleep finishes.' : 'Preview only. Run in the project folder on the server machine.';
+  } catch (error) {
+    byId('command').textContent = '—';
+    byId('copy').disabled = true;
+    byId('command-note').textContent = error.message;
+  }
+}
+for (const id of ['example','timeout','weight']) byId(id).oninput = buildCommand;
+byId('copy').onclick = async () => {
+  const command = byId('command');
+  try {
+    await navigator.clipboard.writeText(command.textContent);
+    byId('command-note').textContent = 'Copied to clipboard.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(command);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    byId('command-note').textContent = 'Command selected. Press Ctrl+C or ⌘C to copy.';
+  }
+};
+buildCommand();
