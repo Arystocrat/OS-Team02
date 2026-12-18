@@ -95,3 +95,8 @@ th { position:sticky; top:0; background:var(--raised); font:600 .83rem system-ui
 
 .inputs .grow { flex:2; min-width:min(185px,100%) }
 #exit-detail { line-height:1.6 }
+
+textarea { display:block; width:100%; resize:vertical; border-radius:10px; background:var(--bg);
+  padding:10px; font:1rem/1.35 monospace; color:var(--ink); border:1px solid var(--line); margin:6px 0 12px }
+#wire-count { margin:0 }
+#wire-messages { margin:12px 0; font-size:.88rem }

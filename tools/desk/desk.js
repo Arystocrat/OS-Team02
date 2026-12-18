@@ -242,3 +242,21 @@ function chooseExit() {
 exitEvent.onchange = chooseExit;
 exitNumber.oninput = renderExit;
 chooseExit();
+
+const payload = byId('payload');
+function inspectWire() {
+  const wire = Desk.wire(payload.value);
+  byId('wire-count').textContent = wire.kept+' of '+wire.bytes+' bytes kept';
+  byId('wire-messages').textContent = wire.result+'\n'+wire.header;
+  byId('wire-note').textContent =
+    (wire.short ? 'Preview shows the first 32 bytes in hex. ' : '') +
+    (wire.kept ? 'The server sends '+wire.kept+' raw bytes after the DATA line.' : 'A dash means empty output. No bytes follow DATA 0.') +
+    (wire.kept < wire.bytes ? ' The worker drains and discards the excess.' : '');
+}
+payload.oninput = inspectWire;
+byId('wire-cap').onclick = () => {
+  payload.value = 'a'.repeat(65537);
+  payload.select();
+  inspectWire();
+};
+inspectWire();

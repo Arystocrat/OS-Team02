@@ -108,3 +108,18 @@ test('worker distinguishes nonzero exit from signals and stored kill reasons', (
   for (const args of [['exit',-1],['exit',256],['signal',0],['signal',65],['exit',1.1]])
     assert.throws(()=>desk.exitReport(...args),RangeError);
 });
+
+test('wire view measures UTF-8, NUL and LF in bytes and handles empty output', () => {
+  const wire = desk.wire('A\0🙂\n');
+  assert.equal(wire.result,'RESULT T02-1 4100f09f99820a DONE 0');
+  assert.equal(wire.header,'DATA 7');
+  assert.equal(desk.wire('').result,'RESULT T02-1 - DONE 0');
+  assert.equal(desk.wire('').header,'DATA 0');
+});
+test('wire view truncates by byte count even inside a multibyte character', () => {
+  const wire = desk.wire('a'.repeat(65535)+'é');
+  assert.equal(wire.bytes,65537);
+  assert.equal(wire.kept,65536);
+  assert.equal(wire.short,true);
+  assert.equal(wire.header,'DATA 65536');
+});

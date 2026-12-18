@@ -51,6 +51,19 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.wire = function(text) {
+  const bytes = new TextEncoder().encode(text);
+  const captured = bytes.subarray(0,65536);
+  const preview = captured.subarray(0,32);
+  const hex = Array.from(preview, b=>b.toString(16).padStart(2,'0')).join('');
+  const short = preview.length < captured.length;
+  return {
+    bytes:bytes.length, kept:captured.length, short,
+    result:'RESULT T02-1 '+(hex || '-')+(short ? '…' : '')+' DONE 0',
+    header:'DATA '+captured.length
+  };
+};
+
 Desk.exitReport = function(event, number) {
   if (event === 'exit') {
     if (!Number.isInteger(number) || number < 0 || number > 255)
