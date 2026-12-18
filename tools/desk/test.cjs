@@ -140,3 +140,14 @@ test('a shorter job releases its slot first and an empty slot stays idle', () =>
   for (const s of ['', '2.5', '0', '1 61', '1 '.repeat(13)])
     assert.throws(()=>desk.schedule(s,2),RangeError);
 });
+
+test('journal search reaches earlier jobs and distinguishes exact IDs and repeated runs', () => {
+  const jobs = Array.from({length:620},(_,i)=>({
+    id:'T02-'+(i+1), state:i ? 'DONE 0' : 'KILLED TIMEOUT', runs:i ? 1 : 2
+  }));
+  assert.deepEqual(desk.searchJobs(jobs,'  t02-1 ','all'),[jobs[0]]);
+  assert.deepEqual(desk.searchJobs(jobs,'1','KILLED'),[jobs[0]]);
+  assert.deepEqual(desk.searchJobs(jobs,'','repeated'),[jobs[0]]);
+  assert.deepEqual(desk.searchJobs(jobs,'1','DONE'),[]);
+  assert.equal(desk.searchJobs(jobs,'','DONE').length,619);
+});

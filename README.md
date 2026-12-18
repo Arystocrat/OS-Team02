@@ -24,7 +24,8 @@ It works offline and does not start or contact the C programs.
 - Rehearse with a stopwatch or a 1, 2 or 10 minute countdown.
 - Copy example client commands for a server on localhost, port 5000.
 - Dispatch the report's example queue or advance its simulated time.
-- Inspect a local `jobs.log` up to 4 MiB. Replay shows the last 500 submissions
+- Inspect a local `jobs.log` up to 4 MiB. Filter by job ID, last state or
+  repeated runs across the entire log. Replay shows the last 500 matches
   and ignores an incomplete final line. It never runs commands or writes files.
 - Compare exit codes, signals, timeouts and cancellation in the process exit lab.
 - Inspect UTF-8 byte counts, RESULT hex encoding and the DATA header for fetch.

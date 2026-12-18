@@ -51,6 +51,16 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.searchJobs = function(jobs, query, filter) {
+  const term = query.trim().toUpperCase();
+  const id = /^\d+$/.test(term) ? 'T02-'+term : term;
+  return jobs.filter(job => {
+    if (id && job.id !== id) return false;
+    if (filter === 'repeated') return job.runs > 1;
+    return filter === 'all' || job.state.split(' ')[0] === filter;
+  });
+};
+
 Desk.schedule = function(input,k) {
   if (!Number.isInteger(k) || k < 1 || k > 4) throw new RangeError('Choose 1 to 4 slots.');
   const values = input.trim().split(/[\s,]+/);

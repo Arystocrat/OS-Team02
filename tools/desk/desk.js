@@ -145,13 +145,29 @@ byId('add-job').onclick = () => { simulation.add(Desk.draw(0,9)); renderQueue();
 byId('restore').onclick = () => { simulation = Desk.queue(); renderQueue(); };
 renderQueue();
 
+let journal;
+const findId = byId('find-id');
+const findState = byId('find-state');
 function showJournal(name,text) {
-  const result = Desk.replay(text);
-  const summary = [name,result.jobs.length+' jobs',result.skipped+' skipped records'];
+  journal = { name, ...Desk.replay(text) };
+  clearFilters();
+}
+function clearFilters() {
+  findId.value = '';
+  findState.value = 'all';
+  renderJournal();
+}
+findId.oninput = findState.onchange = renderJournal;
+byId('clear-filters').onclick = clearFilters;
+function renderJournal() {
+  const result = journal;
+  const found = Desk.searchJobs(result.jobs,findId.value,findState.value);
+  const summary = [result.name,found.length+' of '+result.jobs.length+' jobs',result.skipped+' skipped records'];
   if (result.partial) summary.push('Incomplete last line ignored');
-  if (result.jobs.length > 500) summary.push('Showing last 500 submissions');
+  if (found.length > 500) summary.push('Showing last 500 matches');
+  if (!found.length) summary.push(result.jobs.length ? 'No matching jobs' : 'Empty journal');
   byId('log-summary').textContent = summary.join(' · ');
-  byId('entries').replaceChildren(...result.jobs.slice(-500).map(job => {
+  byId('entries').replaceChildren(...found.slice(-500).map(job => {
     const row = element('tr');
     row.append(element('td',job.id),element('td',job.state),
       element('td',job.restart,job.restart!==job.state ? 'requeued' : ''),

@@ -125,6 +125,21 @@
         </div>
       </div>
       <p class="muted">Preview the last recorded state and the state after restart. Files stay on this device. Commands are never run.</p>
+      <div class="inputs">
+        <label>Find job ID<input type="search" id="find-id" placeholder="T02-2" autocomplete="off"></label>
+        <label>Filter jobs
+          <select id="find-state">
+            <option value="all">All jobs</option>
+            <option value="RUNNING">Interrupted</option>
+            <option value="QUEUED">Waiting</option>
+            <option value="DONE">Finished normally</option>
+            <option value="KILLED">Killed</option>
+            <option value="CANCELLED">Cancelled</option>
+            <option value="repeated">Multiple runs</option>
+          </select>
+        </label>
+        <button id="clear-filters">Clear filters</button>
+      </div>
       <div id="log-summary" class="hint" role="status"></div>
       <div id="log-error" role="alert"></div>
       <div class="scroll">
