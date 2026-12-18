@@ -68,3 +68,17 @@ pre {
 }
 .hint { margin-top:10px; font-size:.85rem }
 button:disabled { opacity:.55; cursor:default }
+
+.wide { grid-column:1/-1 }
+#virtual { color:var(--mint); margin-left:8px; font: .9rem monospace }
+.job { display:grid; grid-template-columns: 95px 1fr 120px 55px; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line); font: .95rem monospace }
+.job:first-child { color:var(--mint) }
+.score { display:grid; grid-template-columns:repeat(9,1fr); gap:4px }
+.score i { height:12px; border-radius:3px; background:var(--line) }
+.score .base { background:var(--violet) }
+.score .bonus { background:var(--mint) }
+#trace { overflow-wrap:anywhere; line-height:1.7 }
+@media(max-width:560px) {
+  .job { grid-template-columns: 1fr auto auto; gap:8px }
+  .score { grid-column:1/-1; grid-row:2 }
+}

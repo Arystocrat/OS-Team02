@@ -112,3 +112,35 @@ byId('copy').onclick = async () => {
   }
 };
 buildCommand();
+
+let simulation = Desk.queue();
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function renderQueue() {
+  const { ms, jobs, trace } = simulation.view();
+  byId('virtual').textContent = (ms/1000).toFixed(1) + ' s';
+  byId('queue').replaceChildren(...jobs.map((job,index) => {
+    const row = element('div',undefined,'job');
+    const bar = element('div',undefined,'score');
+    bar.setAttribute('aria-hidden','true');
+    for (let i=0;i<9;i++)
+      bar.append(element('i',undefined,i<job.priority ? 'base' : i<job.score ? 'bonus' : ''));
+    row.append(element('strong','T02-' + job.id),bar,
+      element('span',job.seconds+'s · '+job.priority+' → '+job.score),
+      element('span',index===0 ? 'Next' : 'Wait'));
+    return row;
+  }));
+  byId('dispatch').disabled = byId('advance').disabled = !jobs.length;
+  byId('add-job').disabled = jobs.length >= 10;
+  byId('trace').textContent = (jobs.length ? '' : 'Queue empty. ') +
+    (trace.length ? 'Dispatched  ' + trace.join(' → ') : 'Report example · T02-2 was cancelled. Bars show base priority and waiting bonus.');
+}
+byId('advance').onclick = () => { simulation.advance(); renderQueue(); };
+byId('dispatch').onclick = () => { simulation.dispatch(); renderQueue(); };
+byId('add-job').onclick = () => { simulation.add(Desk.draw(0,9)); renderQueue(); };
+byId('restore').onclick = () => { simulation = Desk.queue(); renderQueue(); };
+renderQueue();

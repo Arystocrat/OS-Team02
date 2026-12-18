@@ -101,6 +101,20 @@
       </div>
       <div class="hint muted" role="status" id="command-note"></div>
     </section>
+    <section class="wide">
+      <div class="row">
+        <h2>Priority queue <span id="virtual"></span></h2>
+        <div class="actions">
+          <button id="add-job">Random job</button>
+          <button id="advance">+5 sec</button>
+          <button id="dispatch" class="primary">Dispatch</button>
+          <button id="restore">Replay example</button>
+        </div>
+      </div>
+      <p class="muted">One free slot. Every five seconds of waiting adds one point, up to 9. Earlier submissions win ties.</p>
+      <div id="queue"></div>
+      <div class="hint muted" id="trace" role="status"></div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>

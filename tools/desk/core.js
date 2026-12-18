@@ -60,3 +60,38 @@ Desk.command = function(example, timeout, priority) {
     throw new RangeError('Priority must be a whole number from 0 to 9.');
   return './client 127.0.0.1 5000 submit "' + samples[example] + '" ' + timeout + ' ' + priority;
 };
+
+// Mirror choose() in src/jobs.c. This simulation only advances on a button press.
+Desk.queue = function() {
+  let ms = 5200;
+  let id = 4;
+  // The report's second job was cancelled before the worker joined.
+  const waiting = [
+    { id:1, priority:0, since:0 },
+    { id:3, priority:1, since:ms },
+    { id:4, priority:9, since:ms }
+  ];
+  const trace = [];
+  function ranked() {
+    return waiting.map(job => {
+      const seconds = Math.floor((ms - job.since)/1000);
+      const score = Math.min(9, job.priority + Math.floor(seconds/5));
+      return { ...job, seconds, score };
+    }).sort((a,b)=>b.score-a.score || a.id-b.id);
+  }
+  return {
+    view:() => ({ ms, jobs:ranked(), trace:trace.slice() }),
+    add(priority) {
+      if (!Number.isInteger(priority) || priority < 0 || priority > 9) throw new RangeError();
+      waiting.push({ id:++id, priority, since:ms });
+    },
+    advance() { ms += 5000; },
+    dispatch() {
+      const next = ranked()[0];
+      if (!next) return;
+      waiting.splice(waiting.findIndex(job=>job.id===next.id),1);
+      trace.push('T02-' + next.id);
+      return next.id;
+    }
+  };
+};

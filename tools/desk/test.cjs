@@ -43,3 +43,19 @@ test('job previews quote shell pipelines and enforce the C client limits', () =>
   for (const args of [['wait',0,1],['hello',10,10],['fail',2147483648,0],['other',1,0]])
     assert.throws(()=>desk.command(...args),RangeError);
 });
+
+test('dispatch reproduces the report trace, including the tie after aging', () => {
+  const q = desk.queue();
+  assert.deepEqual(q.view().jobs.map(j=>j.score),[9,1,1]);
+  assert.deepEqual([q.dispatch(),q.dispatch(),q.dispatch()],[4,1,3]);
+  assert.equal(q.dispatch(),undefined);
+  assert.deepEqual(q.view().trace,['T02-4','T02-1','T02-3']);
+});
+test('priority caps at nine and an old job beats a new maximum', () => {
+  const q = desk.queue();
+  for (let i=0;i<10;i++) q.advance();
+  q.add(9);
+  assert.deepEqual(q.view().jobs.map(j=>j.score),[9,9,9,9]);
+  assert.equal(q.dispatch(),1);
+  assert.throws(()=>q.add(-1),RangeError);
+});
