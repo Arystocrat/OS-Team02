@@ -151,3 +151,11 @@ test('journal search reaches earlier jobs and distinguishes exact IDs and repeat
   assert.deepEqual(desk.searchJobs(jobs,'1','DONE'),[]);
   assert.equal(desk.searchJobs(jobs,'','DONE').length,619);
 });
+
+test('saved practice cards survive shuffles and ignore stale, duplicate or broken data', () => {
+  const [a,b] = desk.deck('',()=>0);
+  const saved = desk.restoreCards(JSON.stringify([a[1],b[1],a[1],'retired']));
+  assert.deepEqual([...saved],[a[1],b[1]]);
+  for (const bad of ['{', 'null','{}','42','["unknown"]'])
+    assert.equal(desk.restoreCards(bad).size,0);
+});

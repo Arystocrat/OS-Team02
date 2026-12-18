@@ -152,7 +152,10 @@
     <section class="wide">
       <div class="row">
         <h2>Practice questions</h2>
-        <select id="topic" aria-label="Component"><option value="">All components</option></select>
+        <div class="actions">
+          <select id="topic" aria-label="Component"><option value="">All components</option></select>
+          <button id="review" aria-pressed="false">Review list (0)</button>
+        </div>
       </div>
       <div class="quiz">
         <div class="muted" id="category"></div>
@@ -163,9 +166,11 @@
         <div class="actions">
           <button id="reveal" aria-controls="answer" aria-expanded="false" class="primary">Show answer</button>
           <button id="next">Next question</button>
+          <button id="bookmark" aria-pressed="false">Save for review</button>
         </div>
         <span id="counter" class="muted"></span>
       </div>
+      <div class="hint muted" role="status" id="review-note"></div>
     </section>
     <section>
       <h2>Process exit lab</h2>

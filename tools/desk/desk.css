@@ -90,6 +90,8 @@ th { position:sticky; top:0; background:var(--raised); font:600 .83rem system-ui
 .requeued { color:var(--gold) }
 
 .quiz { margin:20px 0; border-left:3px solid var(--violet); padding-left:18px }
+button[aria-pressed="true"] { border-color:var(--violet); color:var(--violet) }
+#review-note:empty { margin:0 }
 .quiz h3 { margin:8px 0; font-size:1.12rem; font-weight:600 }
 #answer { max-width:80ch; line-height:1.65; color:var(--dim) }
 

@@ -51,6 +51,15 @@ Desk.timer = function(seconds) {
   };
 };
 
+Desk.restoreCards = function(raw) {
+  let saved;
+  try { saved = JSON.parse(raw); }
+  catch { return new Set(); }
+  if (!Array.isArray(saved)) return new Set();
+  const known = new Set(Desk.questions.map(card=>card[1]));
+  return new Set(saved.filter(question=>known.has(question)));
+};
+
 Desk.searchJobs = function(jobs, query, filter) {
   const term = query.trim().toUpperCase();
   const id = /^\d+$/.test(term) ? 'T02-'+term : term;

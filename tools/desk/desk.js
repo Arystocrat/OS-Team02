@@ -205,6 +205,19 @@ const topic = byId('topic');
 for (const role of new Set(Desk.questions.map(card=>card[0])))
   topic.add(new Option(role,role));
 let deck, cardIndex;
+const review = byId('review');
+const bookmark = byId('bookmark');
+const savedCards = Desk.restoreCards(preference('cards','[]'));
+let reviewing = false;
+function updateBookmark() {
+  const saved = savedCards.has(deck[cardIndex][1]);
+  bookmark.textContent = saved ? 'Remove from review' : 'Save for review';
+  bookmark.setAttribute('aria-pressed',String(saved));
+  review.textContent = (reviewing ? 'All questions' : 'Review list')+' ('+savedCards.size+' saved)';
+  review.setAttribute('aria-pressed',String(reviewing));
+  review.disabled = !savedCards.size;
+  topic.disabled = reviewing;
+}
 function showCard() {
   const [role, question, answer] = deck[cardIndex];
   byId('category').textContent = role;
@@ -215,13 +228,41 @@ function showCard() {
   byId('reveal').setAttribute('aria-expanded','false');
   byId('counter').textContent = (cardIndex+1)+' / '+deck.length;
   byId('next').textContent = cardIndex === deck.length-1 ? 'Shuffle again' : 'Next question';
+  updateBookmark();
 }
 function shuffleCards() {
-  deck = Desk.deck(topic.value);
+  deck = reviewing ? Desk.deck('').filter(card=>savedCards.has(card[1])) : Desk.deck(topic.value);
   cardIndex = 0;
   showCard();
 }
-topic.onchange = shuffleCards;
+topic.onchange = () => {
+  byId('review-note').textContent = '';
+  shuffleCards();
+};
+review.onclick = () => {
+  reviewing = !reviewing;
+  byId('review-note').textContent = reviewing ? 'Reviewing saved cards from all components.' : '';
+  shuffleCards();
+};
+bookmark.onclick = () => {
+  const question = deck[cardIndex][1];
+  if (savedCards.has(question)) savedCards.delete(question);
+  else savedCards.add(question);
+  const serialized = JSON.stringify([...savedCards]);
+  remember('cards',serialized);
+  const stored = preference('cards',null) === serialized;
+  byId('review-note').textContent = (savedCards.has(question) ? 'Saved for review.' : 'Removed from review.') +
+    (stored ? '' : ' Changes apply only in this session.');
+  if (!reviewing) return updateBookmark();
+  if (!savedCards.size) {
+    reviewing = false;
+    shuffleCards();
+    return;
+  }
+  deck.splice(cardIndex,1);
+  cardIndex %= deck.length;
+  showCard();
+};
 byId('next').onclick = () => {
   if (++cardIndex === deck.length) shuffleCards();
   else showCard();

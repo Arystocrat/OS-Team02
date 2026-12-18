@@ -30,7 +30,8 @@ It works offline and does not start or contact the C programs.
 - Compare exit codes, signals, timeouts and cancellation in the process exit lab.
 - Inspect UTF-8 byte counts, RESULT hex encoding and the DATA header for fetch.
 - Compare one to four worker slots on an interactive timeline of equal-priority jobs.
-- Practice with 12 questions, optionally filtered by component.
+- Practice with 12 questions by component. Save questions for a mixed review
+  deck on the same browser. If storage is unavailable, marks last for this session.
 
 To share the desk as one file, use Node.js 20 or later from the project root.
 
