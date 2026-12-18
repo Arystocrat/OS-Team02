@@ -59,3 +59,20 @@ test('priority caps at nine and an old job beats a new maximum', () => {
   assert.equal(q.dispatch(),1);
   assert.throws(()=>q.add(-1),RangeError);
 });
+
+test('journal preserves terminal jobs and requeues only unfinished work', () => {
+  const result = desk.replay([
+    'SUBMIT T02-1 10 0 echo a','STATE T02-1 RUNNING','STATE T02-1 DONE 3',
+    'STATE T02-1 RUNNING','SUBMIT T02-2 20 0 sleep 4','STATE T02-2 RUNNING',
+    'STATE T02-2 RUNNING','SUBMIT T02-3 10 0 echo c','STATE T02-2 KILLED TIME'
+  ].join('\n'));
+  assert.equal(result.partial,true);
+  assert.equal(result.skipped,1);
+  assert.deepEqual(result.jobs.map(j=>[j.restart,j.runs]),[['DONE 3',1],['QUEUED',2],['QUEUED',0]]);
+});
+test('unknown records and invalid signal numbers cannot finish a job', () => {
+  const log = 'unknown\nSUBMIT T02-1 1 0 echo a\nSTATE T02-1 KILLED SIGNAL 99\n';
+  assert.equal(desk.replay(log).skipped,2);
+  assert.equal(desk.replay(log).jobs[0].state,'QUEUED');
+  assert.deepEqual(desk.replay('').jobs,[]);
+});

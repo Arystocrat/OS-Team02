@@ -51,6 +51,40 @@ Desk.timer = function(seconds) {
   };
 };
 
+// Read the complete records only, like journal_open() after a torn write.
+Desk.replay = function(text) {
+  const rows = text.split('\n');
+  const partial = rows.pop().length > 0;
+  const jobs = new Map();
+  let skipped = 0;
+  let last = 0;
+  for (const line of rows) {
+    const submit = /^SUBMIT (T02-([1-9]\d*)) (\d+) ([0-9]) (.+)$/s.exec(line);
+    if (submit && +submit[2] > last && +submit[2] < 2147483647 &&
+        +submit[3] >= 1 && +submit[3] <= 2147483647 &&
+        new TextEncoder().encode(submit[5]).length <= 4000) {
+      last = +submit[2];
+      jobs.set(submit[1], { id:submit[1], state:'QUEUED', runs:0 });
+      continue;
+    }
+    const state = /^STATE (T02-\d+) (RUNNING|QUEUED|CANCELLED|DONE (\d+)|KILLED TIMEOUT|KILLED SIGNAL (\d+))$/.exec(line);
+    const job = state && jobs.get(state[1]);
+    if (!job || !['QUEUED','RUNNING'].includes(job.state) ||
+        +state[3] > 255 || +state[4] > 64 || +state[4] === 0) {
+      skipped++;
+      continue;
+    }
+    job.state = state[2];
+    if (job.state === 'RUNNING') job.runs++;
+  }
+  return {
+    jobs:Array.from(jobs.values(), job => ({
+      ...job, restart:job.state === 'RUNNING' ? 'QUEUED' : job.state
+    })),
+    skipped, partial
+  };
+};
+
 Desk.command = function(example, timeout, priority) {
   const samples = { hello:'echo hello', wait:'sleep 4', fail:'exit 3', pipe:'echo hello | tr a-z A-Z' };
   if (!Object.hasOwn(samples,example)) throw new RangeError('Choose a job example.');

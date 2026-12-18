@@ -82,3 +82,9 @@ button:disabled { opacity:.55; cursor:default }
   .job { grid-template-columns: 1fr auto auto; gap:8px }
   .score { grid-column:1/-1; grid-row:2 }
 }
+
+.scroll { overflow:auto; max-height:300px; margin-top:14px }
+table { border-collapse:collapse; width:100%; text-align:left; font:.9rem/1.6 monospace; white-space:nowrap }
+th,td { padding:8px 12px; border-bottom:1px solid var(--line) }
+th { position:sticky; top:0; background:var(--raised); font:600 .83rem system-ui; color:var(--dim) }
+.requeued { color:var(--gold) }

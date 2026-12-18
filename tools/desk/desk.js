@@ -144,3 +144,43 @@ byId('dispatch').onclick = () => { simulation.dispatch(); renderQueue(); };
 byId('add-job').onclick = () => { simulation.add(Desk.draw(0,9)); renderQueue(); };
 byId('restore').onclick = () => { simulation = Desk.queue(); renderQueue(); };
 renderQueue();
+
+function showJournal(name,text) {
+  const result = Desk.replay(text);
+  const summary = [name,result.jobs.length+' jobs',result.skipped+' skipped records'];
+  if (result.partial) summary.push('Incomplete last line ignored');
+  if (result.jobs.length > 500) summary.push('Showing last 500 submissions');
+  byId('log-summary').textContent = summary.join(' · ');
+  byId('entries').replaceChildren(...result.jobs.slice(-500).map(job => {
+    const row = element('tr');
+    row.append(element('td',job.id),element('td',job.state),
+      element('td',job.restart,job.restart!==job.state ? 'requeued' : ''),
+      element('td',job.runs));
+    return row;
+  }));
+}
+const logFile = byId('logfile');
+byId('open').onclick = () => logFile.click();
+logFile.onchange = async () => {
+  const file = logFile.files[0];
+  if (!file) return;
+  logFile.value = '';
+  byId('sample').disabled = byId('open').disabled = true;
+  byId('log-error').textContent = '';
+  try {
+    if (file.size > 4*1024*1024) throw new Error('Select a log up to 4 MiB.');
+    showJournal(file.name,await file.text());
+  } catch (error) {
+    byId('log-error').textContent = error.message;
+  } finally {
+    byId('sample').disabled = byId('open').disabled = false;
+  }
+};
+byId('sample').onclick = () => {
+  byId('log-error').textContent = '';
+  showJournal('Example',[
+    'SUBMIT T02-1 10 0 echo a','STATE T02-1 RUNNING','STATE T02-1 DONE 0',
+    'SUBMIT T02-2 20 0 sleep 4','STATE T02-2 RUNNING','SUBMIT T02-3 10 0 echo c',''
+  ].join('\n'));
+};
+byId('sample').click();

@@ -115,6 +115,25 @@
       <div id="queue"></div>
       <div class="hint muted" id="trace" role="status"></div>
     </section>
+    <section class="wide">
+      <div class="row">
+        <h2>Journal replay</h2>
+        <div class="actions">
+          <button id="sample">Load example</button>
+          <button id="open" class="primary">Open jobs.log</button>
+          <input type="file" id="logfile" hidden>
+        </div>
+      </div>
+      <p class="muted">Preview the last recorded state and the state after restart. Files stay on this device. Commands are never run.</p>
+      <div id="log-summary" class="hint" role="status"></div>
+      <div id="log-error" role="alert"></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Job</th><th>Last state</th><th>After restart</th><th>Runs</th></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
   <footer>TEAM 02 <span> / </span> SOC 3010</footer>
   <script src="core.js"></script>
